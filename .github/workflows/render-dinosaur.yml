@@ -11,6 +11,12 @@ on:
         options:
           - "1280"
           - "1920"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/render-dinosaur.yml"
+      - "scripts/render_dinosaur.py"
 
 permissions:
   contents: read
@@ -30,7 +36,7 @@ jobs:
 
       - name: Render 3D dinosaur cinematic in Blender
         env:
-          OUTPUT_WIDTH: ${{ inputs.resolution }}
+          OUTPUT_WIDTH: ${{ inputs.resolution || '1280' }}
         run: |
           mkdir -p output
           blender --background --threads 2 --python scripts/render_dinosaur.py -- \
