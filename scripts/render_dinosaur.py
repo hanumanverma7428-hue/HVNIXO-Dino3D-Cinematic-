@@ -210,7 +210,7 @@ def main():
     scene.frame_start=1; scene.frame_end=a.frames; scene.render.fps=a.fps
     scene.render.resolution_x=a.resolution; scene.render.resolution_y=int(a.resolution*9/16)
     scene.render.resolution_percentage=100
-    scene.render.engine="BLENDER_EEVEE_NEXT" if hasattr(bpy.types, "BLENDER_EEVEE_NEXT") else "BLENDER_EEVEE"
+    scene.render.engine="BLENDER_EEVEE_NEXT" if bpy.app.version >= (4,2,0) else "BLENDER_EEVEE"
     scene.render.filepath=os.path.abspath(a.output)
     build_dino()
     build_world()
