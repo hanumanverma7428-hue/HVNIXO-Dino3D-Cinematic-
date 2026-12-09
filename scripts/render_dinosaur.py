@@ -114,10 +114,8 @@ def build_dino():
         jaw.rotation_euler[1]=0.06+0.09*(0.5+0.5*math.sin(a*0.5)); jaw.keyframe_insert(data_path="rotation_euler",frame=f)
         for i,p in enumerate(tail_parts):
             p.rotation_euler[1]=0.07*math.sin(a-i*0.35); p.keyframe_insert(data_path="rotation_euler",frame=f)
-    for ob in bpy.context.scene.objects:
-        if ob.animation_data and ob.animation_data.action:
-            for fc in ob.animation_data.action.fcurves:
-                for kp in fc.keyframe_points: kp.interpolation="BEZIER"
+    # Blender 5.x changed the Action F-Curve API; avoid legacy action.fcurves access.
+    # Blender's default keyframe interpolation remains valid across supported versions.
     return root
 
 def build_world():
