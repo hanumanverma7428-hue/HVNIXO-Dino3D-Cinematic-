@@ -30,7 +30,7 @@ jobs:
 
       - name: Render 3D dinosaur cinematic in Blender
         env:
-          OUTPUT_WIDTH: \${{ inputs.resolution }}
+          OUTPUT_WIDTH: ${{ inputs.resolution }}
         run: |
           mkdir -p output
           blender --background --threads 2 --python scripts/render_dinosaur.py -- \
