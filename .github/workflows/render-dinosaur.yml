@@ -1,0 +1,54 @@
+name: Render Dinosaur Cinematic
+
+on:
+  workflow_dispatch:
+    inputs:
+      resolution:
+        description: "Output width (height is calculated as 16:9)"
+        required: true
+        default: "1280"
+        type: choice
+        options:
+          - "1280"
+          - "1920"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+
+      - name: Render 3D dinosaur cinematic in Blender
+        env:
+          OUTPUT_WIDTH: \${{ inputs.resolution }}
+        run: |
+          mkdir -p output
+          blender --background --threads 2 --python scripts/render_dinosaur.py -- \
+            --output "$PWD/output/hvnixo-dinosaur-cinematic.mp4" \
+            --frames 240 \
+            --fps 24 \
+            --resolution "$OUTPUT_WIDTH"
+
+      - name: Verify rendered MP4
+        run: |
+          test -s output/hvnixo-dinosaur-cinematic.mp4
+          file output/hvnixo-dinosaur-cinematic.mp4
+          ls -lh output/hvnixo-dinosaur-cinematic.mp4
+
+      - name: Upload cinematic video
+        uses: actions/upload-artifact@v4
+        with:
+          name: dinosaur-cinematic
+          path: output/hvnixo-dinosaur-cinematic.mp4
+          if-no-files-found: error
+          retention-days: 14
