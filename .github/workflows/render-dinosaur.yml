@@ -32,7 +32,7 @@ jobs:
       - name: Install Blender
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender
+          sudo apt-get install -y blender ffmpeg
 
       - name: Render 3D dinosaur cinematic in Blender
         env:
@@ -44,6 +44,12 @@ jobs:
             --frames 240 \
             --fps 24 \
             --resolution "$OUTPUT_WIDTH"
+
+      - name: Encode PNG sequence into MP4 with FFmpeg
+        run: |
+          ffmpeg -y -framerate 24 -start_number 1 -i output/frames/frame_%04d.png \\
+            -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p \\
+            -movflags +faststart output/hvnixo-dinosaur-cinematic.mp4
 
       - name: Verify rendered MP4
         run: |
