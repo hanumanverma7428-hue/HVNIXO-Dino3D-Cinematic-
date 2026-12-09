@@ -211,10 +211,9 @@ def main():
     scene.render.resolution_x=a.resolution; scene.render.resolution_y=int(a.resolution*9/16)
     scene.render.resolution_percentage=100
     scene.render.engine="BLENDER_EEVEE_NEXT" if hasattr(bpy.types, "BLENDER_EEVEE_NEXT") else "BLENDER_EEVEE"
-    scene.eevee.taa_render_samples=64 if hasattr(scene,"eevee") else 64
     scene.render.filepath=os.path.abspath(a.output)
-    build_world()
     build_dino()
+    build_world()
     setup_lighting_camera(a.frames)
     scene.frame_set(1)
     os.makedirs(os.path.dirname(os.path.abspath(a.output)),exist_ok=True)
