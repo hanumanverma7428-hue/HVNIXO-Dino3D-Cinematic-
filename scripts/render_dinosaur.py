@@ -167,11 +167,9 @@ def setup_lighting_camera(frames):
     cam.data.dof.use_dof=True; cam.data.dof.focus_distance=13; cam.data.dof.aperture_fstop=5.6
     scene=bpy.context.scene
     scene.view_settings.view_transform="AgX"
-    scene.render.image_settings.file_format="FFMPEG"
-    scene.render.ffmpeg.format="MPEG4"
-    scene.render.ffmpeg.codec="H264"
-    scene.render.ffmpeg.constant_rate_factor="MEDIUM"
-    scene.render.ffmpeg.ffmpeg_preset="GOOD"
+    # Blender 5 removed FFMPEG from ImageFormatSettings; render PNG frames instead.
+    scene.render.image_settings.file_format="PNG"
+    scene.render.image_settings.color_mode="RGB"
 
 def main():
     a=args()
@@ -189,13 +187,16 @@ def main():
         scene.render.engine="CYCLES"
     else:
         raise RuntimeError("No supported Blender render engine found: "+", ".join(sorted(available)))
-    scene.render.filepath=os.path.abspath(a.output)
+    output_path=os.path.abspath(a.output)
+    frames_dir=os.path.join(os.path.dirname(output_path), "frames")
+    os.makedirs(frames_dir,exist_ok=True)
+    scene.render.filepath=os.path.join(frames_dir,"frame_")
     build_dino()
     build_world()
     setup_lighting_camera(a.frames)
     scene.frame_set(1)
-    os.makedirs(os.path.dirname(os.path.abspath(a.output)),exist_ok=True)
     bpy.ops.render.render(animation=True)
-    print("RENDER_COMPLETE:",os.path.abspath(a.output))
+    print("RENDER_FRAMES_COMPLETE:",frames_dir)
+    print("EXPECTED_VIDEO_OUTPUT:",output_path)
 
 if __name__=="__main__": main()
