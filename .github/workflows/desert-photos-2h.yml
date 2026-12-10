@@ -1,0 +1,54 @@
+name: HVNIXO Desert Photo Film (2 hours, real photographs)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/desert-photos-2h.yml"
+      - "scripts/build_desert_photos_2h.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hvnixo-desert-photo-film
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Build 2-hour film from licensed desert photographs
+        run: |
+          python3 scripts/build_desert_photos_2h.py
+
+      - name: Verify duration and credits
+        run: |
+          test -s output/HVNIXO_Desert_2h_Photos.mp4
+          test -s output/MEDIA_CREDITS.txt
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 output/HVNIXO_Desert_2h_Photos.mp4
+
+      - name: Upload 2-hour photo film
+        uses: actions/upload-artifact@v4
+        with:
+          name: HVNIXO-Desert-2h-Photos
+          path: output/HVNIXO_Desert_2h_Photos.mp4
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload photo attribution
+        uses: actions/upload-artifact@v4
+        with:
+          name: HVNIXO-Desert-2h-Photo-Credits
+          path: output/MEDIA_CREDITS.txt
+          if-no-files-found: error
+          retention-days: 90
