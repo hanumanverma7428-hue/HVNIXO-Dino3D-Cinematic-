@@ -1,0 +1,6 @@
+output/frames/
+output/*.blend
+output/*.blend1
+__pycache__/
+*.pyc
+forge-work/
