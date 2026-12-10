@@ -1,0 +1,160 @@
+{
+  "generator": "Blender Forge v8.0.0",
+  "plugin": "blender-forge",
+  "generated_at": "2026-12-10T01:30:09.961Z",
+  "assets": [
+    {
+      "name": "trex",
+      "folder": "assets/trex",
+      "files": [
+        "model.glb",
+        "model.obj",
+        "model.mtl",
+        "model.stl",
+        "scene.py",
+        "preview.html",
+        "scene.json",
+        "README.txt",
+        "animation.json"
+      ],
+      "kind": "abstract",
+      "triangles": 876,
+      "vertices": 748,
+      "materials": 4,
+      "size_m": [
+        5.7,
+        6.72,
+        5.7
+      ],
+      "animation": "walk"
+    },
+    {
+      "name": "triceratops",
+      "folder": "assets/triceratops",
+      "files": [
+        "model.glb",
+        "model.obj",
+        "model.mtl",
+        "model.stl",
+        "scene.py",
+        "preview.html",
+        "scene.json",
+        "README.txt",
+        "animation.json"
+      ],
+      "kind": "abstract",
+      "triangles": 876,
+      "vertices": 748,
+      "materials": 4,
+      "size_m": [
+        4.56,
+        5.38,
+        4.56
+      ],
+      "animation": "walk"
+    },
+    {
+      "name": "velociraptor",
+      "folder": "assets/velociraptor",
+      "files": [
+        "model.glb",
+        "model.obj",
+        "model.mtl",
+        "model.stl",
+        "scene.py",
+        "preview.html",
+        "scene.json",
+        "README.txt",
+        "animation.json"
+      ],
+      "kind": "abstract",
+      "triangles": 876,
+      "vertices": 748,
+      "materials": 4,
+      "size_m": [
+        3.04,
+        3.58,
+        3.04
+      ],
+      "animation": "run"
+    },
+    {
+      "name": "stegosaurus",
+      "folder": "assets/stegosaurus",
+      "files": [
+        "model.glb",
+        "model.obj",
+        "model.mtl",
+        "model.stl",
+        "scene.py",
+        "preview.html",
+        "scene.json",
+        "README.txt",
+        "animation.json"
+      ],
+      "kind": "abstract",
+      "triangles": 876,
+      "vertices": 748,
+      "materials": 4,
+      "size_m": [
+        4.18,
+        4.93,
+        4.18
+      ],
+      "animation": "walk"
+    },
+    {
+      "name": "brachiosaurus",
+      "folder": "assets/brachiosaurus",
+      "files": [
+        "model.glb",
+        "model.obj",
+        "model.mtl",
+        "model.stl",
+        "scene.py",
+        "preview.html",
+        "scene.json",
+        "README.txt",
+        "animation.json"
+      ],
+      "kind": "abstract",
+      "triangles": 876,
+      "vertices": 748,
+      "materials": 4,
+      "size_m": [
+        6.65,
+        7.84,
+        6.65
+      ],
+      "animation": "sway"
+    },
+    {
+      "name": "jungle",
+      "folder": "assets/jungle",
+      "files": [
+        "model.glb",
+        "model.obj",
+        "model.mtl",
+        "model.stl",
+        "scene.py",
+        "preview.html",
+        "scene.json",
+        "README.txt",
+        "render.png",
+        "environment.png",
+        "scatter-map.png",
+        "scatter.py",
+        "scatter.json"
+      ],
+      "kind": "environment",
+      "triangles": 91794,
+      "vertices": 196292,
+      "materials": 24,
+      "size_m": [
+        157.1124,
+        40.1874,
+        146.1829
+      ]
+    }
+  ]
+}

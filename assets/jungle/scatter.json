@@ -1,0 +1,366 @@
+{
+  "format": "blender-forge-scatter",
+  "version": 1,
+  "plugin_version": "8.0.0",
+  "name": "hvnixo-jungle",
+  "created_at": "2026-12-10 07:00:41",
+  "preset": "tropical",
+  "label": "Tropical",
+  "seed": 20261210,
+  "grid": 45,
+  "size_m": [
+    90,
+    90
+  ],
+  "height_m": 14,
+  "counts": {
+    "trees": 46,
+    "grass": 176,
+    "bushes": 66,
+    "rocks": 42,
+    "hills": 6,
+    "clouds": 8
+  },
+  "placed": {
+    "trees": [
+      {
+        "species": "sakura",
+        "x": -19,
+        "z": -9.72,
+        "h": 4.57
+      },
+      {
+        "species": "bamboo",
+        "x": 24.94,
+        "z": -28.8,
+        "h": 3.81
+      },
+      {
+        "species": "palm",
+        "x": -16.38,
+        "z": -10.72,
+        "h": 4.87
+      },
+      {
+        "species": "palm",
+        "x": 10.85,
+        "z": -14.4,
+        "h": 4.41
+      },
+      {
+        "species": "sakura",
+        "x": 34.22,
+        "z": -13.19,
+        "h": 3.83
+      },
+      {
+        "species": "sakura",
+        "x": 28.25,
+        "z": -22,
+        "h": 3.44
+      },
+      {
+        "species": "sakura",
+        "x": 15.81,
+        "z": -28.45,
+        "h": 4.49
+      },
+      {
+        "species": "bamboo",
+        "x": 21.64,
+        "z": 28.66,
+        "h": 4.4
+      },
+      {
+        "species": "palm",
+        "x": 27.7,
+        "z": -12.76,
+        "h": 5.32
+      },
+      {
+        "species": "bamboo",
+        "x": -31.43,
+        "z": -11.71,
+        "h": 3.42
+      },
+      {
+        "species": "bamboo",
+        "x": -0.84,
+        "z": -0.91,
+        "h": 4.85
+      },
+      {
+        "species": "palm",
+        "x": -25.43,
+        "z": -9.26,
+        "h": 4.96
+      },
+      {
+        "species": "bamboo",
+        "x": 25.12,
+        "z": -3.33,
+        "h": 4.91
+      },
+      {
+        "species": "palm",
+        "x": 33.89,
+        "z": 32.64,
+        "h": 6.64
+      },
+      {
+        "species": "sakura",
+        "x": -23.42,
+        "z": 35.78,
+        "h": 3.02
+      },
+      {
+        "species": "palm",
+        "x": 13.24,
+        "z": 3.27,
+        "h": 3.5
+      },
+      {
+        "species": "bamboo",
+        "x": -33.96,
+        "z": 29.3,
+        "h": 5.72
+      },
+      {
+        "species": "palm",
+        "x": -17.44,
+        "z": -1.36,
+        "h": 3.92
+      },
+      {
+        "species": "palm",
+        "x": 22.79,
+        "z": -1.97,
+        "h": 4.76
+      },
+      {
+        "species": "palm",
+        "x": -17.27,
+        "z": -5.38,
+        "h": 7.28
+      },
+      {
+        "species": "bamboo",
+        "x": 12.26,
+        "z": -34.18,
+        "h": 5.62
+      },
+      {
+        "species": "palm",
+        "x": 18.56,
+        "z": 30.02,
+        "h": 6.74
+      },
+      {
+        "species": "palm",
+        "x": 25.69,
+        "z": 29.2,
+        "h": 3.24
+      },
+      {
+        "species": "palm",
+        "x": -38.02,
+        "z": -27.03,
+        "h": 6.25
+      },
+      {
+        "species": "palm",
+        "x": 28.15,
+        "z": -29.67,
+        "h": 4
+      },
+      {
+        "species": "palm",
+        "x": 16.79,
+        "z": -31.45,
+        "h": 4.33
+      },
+      {
+        "species": "bamboo",
+        "x": -30.14,
+        "z": 4.41,
+        "h": 4.45
+      },
+      {
+        "species": "bamboo",
+        "x": 33.86,
+        "z": 3.39,
+        "h": 5.55
+      },
+      {
+        "species": "palm",
+        "x": -11.86,
+        "z": -2.09,
+        "h": 4.7
+      },
+      {
+        "species": "palm",
+        "x": -31.85,
+        "z": 25.05,
+        "h": 3.86
+      },
+      {
+        "species": "bamboo",
+        "x": -10.49,
+        "z": 14.28,
+        "h": 6
+      },
+      {
+        "species": "sakura",
+        "x": -34.32,
+        "z": 19.66,
+        "h": 4
+      },
+      {
+        "species": "sakura",
+        "x": -20.65,
+        "z": -35.74,
+        "h": 4.64
+      },
+      {
+        "species": "sakura",
+        "x": -6.35,
+        "z": -30.53,
+        "h": 2.66
+      },
+      {
+        "species": "palm",
+        "x": -8.07,
+        "z": 9.81,
+        "h": 4.13
+      },
+      {
+        "species": "palm",
+        "x": -36.17,
+        "z": -3.67,
+        "h": 4.75
+      },
+      {
+        "species": "palm",
+        "x": 3.23,
+        "z": -7.75,
+        "h": 4.41
+      },
+      {
+        "species": "sakura",
+        "x": -7.98,
+        "z": -25.12,
+        "h": 4.16
+      },
+      {
+        "species": "sakura",
+        "x": 32.75,
+        "z": 26.94,
+        "h": 3.42
+      },
+      {
+        "species": "palm",
+        "x": -9.02,
+        "z": 33.54,
+        "h": 3.53
+      },
+      {
+        "species": "sakura",
+        "x": 20.2,
+        "z": 37.4,
+        "h": 2.77
+      },
+      {
+        "species": "palm",
+        "x": -4.65,
+        "z": 24.11,
+        "h": 3.4
+      },
+      {
+        "species": "palm",
+        "x": -2.19,
+        "z": -17.75,
+        "h": 4.3
+      },
+      {
+        "species": "palm",
+        "x": 38.29,
+        "z": -7.06,
+        "h": 3.53
+      },
+      {
+        "species": "bamboo",
+        "x": -35.82,
+        "z": -34.68,
+        "h": 3.58
+      },
+      {
+        "species": "palm",
+        "x": 11.46,
+        "z": 15.89,
+        "h": 3.31
+      }
+    ],
+    "rocks": 42,
+    "grass": 174,
+    "bushes": 65,
+    "path_points": 19,
+    "fence_posts": 0,
+    "water": {
+      "x": 8.32,
+      "z": 23.79,
+      "radius": 21.59,
+      "y": 1.9
+    },
+    "islands_removed": 0
+  },
+  "triangles": 91794,
+  "groups": [
+    "grass",
+    "sand",
+    "rock",
+    "snow",
+    "path",
+    "tree_sakura_trunk",
+    "tree_sakura_branch",
+    "tree_sakura_canopy",
+    "tree_sakura_canopy2",
+    "tree_bamboo_culm",
+    "tree_bamboo_leaf",
+    "tree_palm_trunk",
+    "tree_palm_frond",
+    "tree_palm_fruit",
+    "grass_b_grass",
+    "grass_a_grass",
+    "bush_bush",
+    "bush_flower",
+    "rock_b",
+    "rock_a",
+    "cloud_cloud",
+    "water",
+    "hills",
+    "hills_snow"
+  ],
+  "season": "summer",
+  "sky": "day",
+  "wind_groups": [
+    "tree_sakura_canopy",
+    "tree_sakura_canopy2",
+    "tree_bamboo_leaf",
+    "tree_palm_frond",
+    "grass_b_grass",
+    "grass_a_grass",
+    "bush_bush"
+  ],
+  "water": {
+    "x": 8.32,
+    "z": 23.79,
+    "radius": 21.59,
+    "y": 1.9
+  },
+  "render": {
+    "width": 1280,
+    "height": 720,
+    "preset": "anime",
+    "sky": "day"
+  }
+}

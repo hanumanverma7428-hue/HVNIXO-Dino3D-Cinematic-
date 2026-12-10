@@ -1,0 +1,89 @@
+{
+  "format": "blender-forge-scene",
+  "version": 1,
+  "name": "stegosaurus",
+  "kind": "abstract",
+  "style": "default",
+  "prompt": "Stegosaurus, plated herbivore, dorsal plates, spiked tail, small head, olive green hide",
+  "color": "#5C7A3A",
+  "accent": "#8B4A2B",
+  "scale": 2.2,
+  "smooth": true,
+  "smart_smooth": 35,
+  "detail": "medium",
+  "bevel": 0,
+  "proportions": "",
+  "character": null,
+  "vehicle_options": null,
+  "detail_pass": false,
+  "outline": false,
+  "voxel": 0,
+  "clean_topology": false,
+  "shade_bands": 0,
+  "fake_ao": false,
+  "loft_sections": null,
+  "mood": null,
+  "text": null,
+  "world": null,
+  "palette": null,
+  "camera": "orbit",
+  "camera_waypoints": null,
+  "sub_animations": null,
+  "duration": 8,
+  "fps": 24,
+  "resolution": 1080,
+  "animation": {
+    "name": "walk",
+    "label": "Walk Cycle",
+    "duration": 8,
+    "fps": 24,
+    "loop": true,
+    "amplitude": 1,
+    "tracks": [
+      "translation",
+      "rotation"
+    ],
+    "keyframes": 61,
+    "interpolation": "BEZIER",
+    "sub_animations": []
+  },
+  "materials": null,
+  "created_at": "2026-12-10 07:00:11",
+  "bounds": {
+    "min": [
+      -2.09,
+      0,
+      -2.09
+    ],
+    "max": [
+      2.09,
+      4.928,
+      2.09
+    ],
+    "size": [
+      4.18,
+      4.928,
+      4.18
+    ],
+    "center": [
+      0,
+      2.464,
+      0
+    ]
+  },
+  "triangles": 876,
+  "files": {
+    "glb": "/data/user/0/ai.antigem/files/home/forge-work/stegosaurus-2026-12-10T01-30-11-545Z/model.glb",
+    "obj": "/data/user/0/ai.antigem/files/home/forge-work/stegosaurus-2026-12-10T01-30-11-545Z/model.obj",
+    "mtl": "/data/user/0/ai.antigem/files/home/forge-work/stegosaurus-2026-12-10T01-30-11-545Z/model.mtl",
+    "stl": "/data/user/0/ai.antigem/files/home/forge-work/stegosaurus-2026-12-10T01-30-11-545Z/model.stl",
+    "usda": "/data/user/0/ai.antigem/files/home/forge-work/stegosaurus-2026-12-10T01-30-11-545Z/model.usda",
+    "usdz": "/data/user/0/ai.antigem/files/home/forge-work/stegosaurus-2026-12-10T01-30-11-545Z/model.usdz",
+    "blender_python": "/data/user/0/ai.antigem/files/home/forge-work/stegosaurus-2026-12-10T01-30-11-545Z/scene.py",
+    "preview_html": "/data/user/0/ai.antigem/files/home/forge-work/stegosaurus-2026-12-10T01-30-11-545Z/preview.html",
+    "animation_json": "/data/user/0/ai.antigem/files/home/forge-work/stegosaurus-2026-12-10T01-30-11-545Z/animation.json",
+    "scene_json": "/data/user/0/ai.antigem/files/home/forge-work/stegosaurus-2026-12-10T01-30-11-545Z/scene.json",
+    "readme": "/data/user/0/ai.antigem/files/home/forge-work/stegosaurus-2026-12-10T01-30-11-545Z/README.txt"
+  },
+  "updated_at": "2026-12-10 07:00:12"
+}

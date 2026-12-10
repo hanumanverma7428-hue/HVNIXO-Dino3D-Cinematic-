@@ -1,0 +1,89 @@
+{
+  "format": "blender-forge-scene",
+  "version": 1,
+  "name": "triceratops",
+  "kind": "abstract",
+  "style": "default",
+  "prompt": "Triceratops, three horned herbivore, broad frill, beaked mouth, sturdy four legs, earthy brown hide",
+  "color": "#8B6B43",
+  "accent": "#4A7C59",
+  "scale": 2.4,
+  "smooth": true,
+  "smart_smooth": 35,
+  "detail": "medium",
+  "bevel": 0,
+  "proportions": "",
+  "character": null,
+  "vehicle_options": null,
+  "detail_pass": false,
+  "outline": false,
+  "voxel": 0,
+  "clean_topology": false,
+  "shade_bands": 0,
+  "fake_ao": false,
+  "loft_sections": null,
+  "mood": null,
+  "text": null,
+  "world": null,
+  "palette": null,
+  "camera": "orbit",
+  "camera_waypoints": null,
+  "sub_animations": null,
+  "duration": 8,
+  "fps": 24,
+  "resolution": 1080,
+  "animation": {
+    "name": "walk",
+    "label": "Walk Cycle",
+    "duration": 8,
+    "fps": 24,
+    "loop": true,
+    "amplitude": 1,
+    "tracks": [
+      "translation",
+      "rotation"
+    ],
+    "keyframes": 61,
+    "interpolation": "BEZIER",
+    "sub_animations": []
+  },
+  "materials": null,
+  "created_at": "2026-12-10 07:00:11",
+  "bounds": {
+    "min": [
+      -2.28,
+      0,
+      -2.28
+    ],
+    "max": [
+      2.28,
+      5.376,
+      2.28
+    ],
+    "size": [
+      4.56,
+      5.376,
+      4.56
+    ],
+    "center": [
+      0,
+      2.688,
+      0
+    ]
+  },
+  "triangles": 876,
+  "files": {
+    "glb": "/data/user/0/ai.antigem/files/home/forge-work/triceratops-2026-12-10T01-30-10-804Z/model.glb",
+    "obj": "/data/user/0/ai.antigem/files/home/forge-work/triceratops-2026-12-10T01-30-10-804Z/model.obj",
+    "mtl": "/data/user/0/ai.antigem/files/home/forge-work/triceratops-2026-12-10T01-30-10-804Z/model.mtl",
+    "stl": "/data/user/0/ai.antigem/files/home/forge-work/triceratops-2026-12-10T01-30-10-804Z/model.stl",
+    "usda": "/data/user/0/ai.antigem/files/home/forge-work/triceratops-2026-12-10T01-30-10-804Z/model.usda",
+    "usdz": "/data/user/0/ai.antigem/files/home/forge-work/triceratops-2026-12-10T01-30-10-804Z/model.usdz",
+    "blender_python": "/data/user/0/ai.antigem/files/home/forge-work/triceratops-2026-12-10T01-30-10-804Z/scene.py",
+    "preview_html": "/data/user/0/ai.antigem/files/home/forge-work/triceratops-2026-12-10T01-30-10-804Z/preview.html",
+    "animation_json": "/data/user/0/ai.antigem/files/home/forge-work/triceratops-2026-12-10T01-30-10-804Z/animation.json",
+    "scene_json": "/data/user/0/ai.antigem/files/home/forge-work/triceratops-2026-12-10T01-30-10-804Z/scene.json",
+    "readme": "/data/user/0/ai.antigem/files/home/forge-work/triceratops-2026-12-10T01-30-10-804Z/README.txt"
+  },
+  "updated_at": "2026-12-10 07:00:11"
+}

@@ -1,0 +1,89 @@
+{
+  "format": "blender-forge-scene",
+  "version": 1,
+  "name": "trex",
+  "kind": "abstract",
+  "style": "default",
+  "prompt": "Tyrannosaurus Rex, apex predator, deep green scaly hide, powerful jaws, tiny arms, long thick tail, muscular hind legs",
+  "color": "#2E6B4F",
+  "accent": "#8B5A2B",
+  "scale": 3,
+  "smooth": true,
+  "smart_smooth": 35,
+  "detail": "medium",
+  "bevel": 0,
+  "proportions": "",
+  "character": null,
+  "vehicle_options": null,
+  "detail_pass": false,
+  "outline": false,
+  "voxel": 0,
+  "clean_topology": false,
+  "shade_bands": 0,
+  "fake_ao": false,
+  "loft_sections": null,
+  "mood": null,
+  "text": null,
+  "world": null,
+  "palette": null,
+  "camera": "tracking",
+  "camera_waypoints": null,
+  "sub_animations": null,
+  "duration": 10,
+  "fps": 24,
+  "resolution": 1080,
+  "animation": {
+    "name": "walk",
+    "label": "Walk Cycle",
+    "duration": 10,
+    "fps": 24,
+    "loop": true,
+    "amplitude": 0.9,
+    "tracks": [
+      "translation",
+      "rotation"
+    ],
+    "keyframes": 61,
+    "interpolation": "BEZIER",
+    "sub_animations": []
+  },
+  "materials": null,
+  "created_at": "2026-12-10 07:00:10",
+  "bounds": {
+    "min": [
+      -2.85,
+      0,
+      -2.85
+    ],
+    "max": [
+      2.85,
+      6.72,
+      2.85
+    ],
+    "size": [
+      5.7,
+      6.72,
+      5.7
+    ],
+    "center": [
+      0,
+      3.36,
+      0
+    ]
+  },
+  "triangles": 876,
+  "files": {
+    "glb": "/data/user/0/ai.antigem/files/home/forge-work/trex-2026-12-10T01-30-10-149Z/model.glb",
+    "obj": "/data/user/0/ai.antigem/files/home/forge-work/trex-2026-12-10T01-30-10-149Z/model.obj",
+    "mtl": "/data/user/0/ai.antigem/files/home/forge-work/trex-2026-12-10T01-30-10-149Z/model.mtl",
+    "stl": "/data/user/0/ai.antigem/files/home/forge-work/trex-2026-12-10T01-30-10-149Z/model.stl",
+    "usda": "/data/user/0/ai.antigem/files/home/forge-work/trex-2026-12-10T01-30-10-149Z/model.usda",
+    "usdz": "/data/user/0/ai.antigem/files/home/forge-work/trex-2026-12-10T01-30-10-149Z/model.usdz",
+    "blender_python": "/data/user/0/ai.antigem/files/home/forge-work/trex-2026-12-10T01-30-10-149Z/scene.py",
+    "preview_html": "/data/user/0/ai.antigem/files/home/forge-work/trex-2026-12-10T01-30-10-149Z/preview.html",
+    "animation_json": "/data/user/0/ai.antigem/files/home/forge-work/trex-2026-12-10T01-30-10-149Z/animation.json",
+    "scene_json": "/data/user/0/ai.antigem/files/home/forge-work/trex-2026-12-10T01-30-10-149Z/scene.json",
+    "readme": "/data/user/0/ai.antigem/files/home/forge-work/trex-2026-12-10T01-30-10-149Z/README.txt"
+  },
+  "updated_at": "2026-12-10 07:00:10"
+}

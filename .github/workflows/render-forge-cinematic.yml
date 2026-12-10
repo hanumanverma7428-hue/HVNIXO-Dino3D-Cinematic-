@@ -1,0 +1,104 @@
+name: Render HVNIXO Forge Dinosaur Cinematic
+
+on:
+  workflow_dispatch:
+    inputs:
+      resolution:
+        description: "Output width (height = 9/16, 16:9)"
+        required: true
+        default: "1280"
+        type: choice
+        options: ["960", "1280", "1920"]
+      frames:
+        description: "Frames to render (24 = quick test, 240 = final 10s)"
+        required: true
+        default: "240"
+        type: choice
+        options: ["24", "120", "240"]
+      samples:
+        description: "Cycles CPU samples (higher = cleaner, slower)"
+        required: true
+        default: "24"
+        type: choice
+        options: ["8", "24", "48"]
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/render-forge-cinematic.yml"
+      - "scripts/render_forge_cinematic.py"
+      - "scripts/render_dinosaur.py"
+      - "assets/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: forge-cinematic-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install Blender and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends blender ffmpeg \
+            libegl1 libgl1 libglx0 libgomp1
+
+      - name: Render 3D frames in Blender (Cycles CPU)
+        env:
+          OUTPUT_WIDTH: ${{ inputs.resolution || '1280' }}
+          FRAME_COUNT: ${{ inputs.frames || '240' }}
+          SAMPLES: ${{ inputs.samples || '24' }}
+        run: |
+          mkdir -p output
+          blender --background --threads 4 --python \
+            scripts/render_forge_cinematic.py -- \
+            --output "$PWD/output/hvnixo-forge-cinematic.mp4" \
+            --assets "$PWD/assets" \
+            --blend "$PWD/output/hvnixo-forge-cinematic.blend" \
+            --frames "$FRAME_COUNT" \
+            --fps 24 \
+            --resolution "$OUTPUT_WIDTH" \
+            --samples "$SAMPLES"
+
+      - name: Verify PNG sequence
+        run: |
+          echo "PNG frames: $(ls output/frames/frame_*.png | wc -l)"
+          test "$(ls output/frames/frame_*.png | wc -l)" -gt 0
+
+      - name: Encode PNG sequence into MP4 with FFmpeg
+        run: |
+          ffmpeg -y -framerate 24 -start_number 1 \
+            -i output/frames/frame_%04d.png \
+            -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p \
+            -movflags +faststart output/hvnixo-forge-cinematic.mp4
+
+      - name: Verify rendered MP4 (ffprobe)
+        run: |
+          test -s output/hvnixo-forge-cinematic.mp4
+          ffprobe -v error -select_streams v:0 \
+            -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames \
+            -show_entries format=duration,size -of default=noprint_wrappers=1 \
+            output/hvnixo-forge-cinematic.mp4
+
+      - name: Upload cinematic MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: hvnixo-forge-cinematic
+          path: output/hvnixo-forge-cinematic.mp4
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload Blender project (.blend)
+        uses: actions/upload-artifact@v4
+        with:
+          name: hvnixo-forge-blend
+          path: output/hvnixo-forge-cinematic.blend
+          if-no-files-found: error
+          retention-days: 30

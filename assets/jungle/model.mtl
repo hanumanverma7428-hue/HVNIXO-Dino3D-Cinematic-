@@ -1,0 +1,170 @@
+# Blender Forge materials
+
+newmtl grass
+Kd 0.2431 0.6078 0.3098
+Ka 0.05 0.05 0.05
+Ks 0.5 0.5 0.5
+Ns 82
+d 1
+
+newmtl sand
+Kd 0.9098 0.8353 0.6588
+Ka 0.05 0.05 0.05
+Ks 0.5 0.5 0.5
+Ns 55
+d 1
+
+newmtl rock
+Kd 0.4784 0.5098 0.5569
+Ka 0.05 0.05 0.05
+Ks 0.5 0.5 0.5
+Ns 145
+d 1
+
+newmtl snow
+Kd 0.9569 0.9686 0.9843
+Ka 0.05 0.05 0.05
+Ks 0.5 0.5 0.5
+Ns 325
+d 1
+
+newmtl path
+Kd 0.9098 0.8353 0.6588
+Ka 0.05 0.05 0.05
+Ks 0.5 0.5 0.5
+Ns 46
+d 1
+
+newmtl tree_sakura_trunk
+Kd 0.4196 0.2902 0.1961
+Ka 0.05 0.05 0.05
+Ks 0.5 0.5 0.5
+Ns 208
+d 1
+
+newmtl tree_sakura_branch
+Kd 0.4196 0.2902 0.1961
+Ka 0.05 0.05 0.05
+Ks 0.5 0.5 0.5
+Ns 208
+d 1
+
+newmtl tree_sakura_canopy
+Kd 0.949 0.6549 0.7647
+Ka 0.05 0.05 0.05
+Ks 0.5 0.5 0.5
+Ns 172
+d 1
+
+newmtl tree_sakura_canopy2
+Kd 0.9098 0.498 0.6588
+Ka 0.05 0.05 0.05
+Ks 0.5 0.5 0.5
+Ns 172
+d 1
+
+newmtl tree_bamboo_culm
+Kd 0.4784 0.6039 0.2275
+Ka 0.05 0.05 0.05
+Ks 0.5 0.5 0.5
+Ns 208
+d 1
+
+newmtl tree_bamboo_leaf
+Kd 0.5176 0.8 0.0863
+Ka 0.05 0.05 0.05
+Ks 0.5 0.5 0.5
+Ns 190
+d 1
+
+newmtl tree_palm_trunk
+Kd 0.4196 0.2902 0.1961
+Ka 0.05 0.05 0.05
+Ks 0.5 0.5 0.5
+Ns 208
+d 1
+
+newmtl tree_palm_frond
+Kd 0.3333 0.7725 0.4039
+Ka 0.05 0.05 0.05
+Ks 0.5 0.5 0.5
+Ns 190
+d 1
+
+newmtl tree_palm_fruit
+Kd 0.4196 0.2902 0.1961
+Ka 0.05 0.05 0.05
+Ks 0.5 0.5 0.5
+Ns 235
+d 1
+
+newmtl grass_b_grass
+Kd 0.3333 0.7725 0.4039
+Ka 0.05 0.05 0.05
+Ks 0.5 0.5 0.5
+Ns 118
+d 1
+
+newmtl grass_a_grass
+Kd 0.3333 0.7725 0.4039
+Ka 0.05 0.05 0.05
+Ks 0.5 0.5 0.5
+Ns 118
+d 1
+
+newmtl bush_bush
+Kd 0.1843 0.6196 0.2667
+Ka 0.05 0.05 0.05
+Ks 0.5 0.5 0.5
+Ns 154
+d 1
+
+newmtl bush_flower
+Kd 1 0.851 0.9098
+Ka 0.05 0.05 0.05
+Ks 0.5 0.5 0.5
+Ns 280
+d 1
+
+newmtl rock_b
+Kd 0.4314 0.4549 0.502
+Ka 0.05 0.05 0.05
+Ks 0.5 0.5 0.5
+Ns 55
+d 1
+
+newmtl rock_a
+Kd 0.4784 0.5098 0.5569
+Ka 0.05 0.05 0.05
+Ks 0.5 0.5 0.5
+Ns 55
+d 1
+
+newmtl cloud_cloud
+Kd 0.9686 0.9804 1
+Ka 0.05 0.05 0.05
+Ks 0.5 0.5 0.5
+Ns 82
+d 1
+
+newmtl water
+Kd 0.2196 0.7412 0.9725
+Ka 0.05 0.05 0.05
+Ks 0.5 0.5 0.5
+Ns 766
+d 0.72
+
+newmtl hills
+Kd 0.3765 0.7216 0.3961
+Ka 0.05 0.05 0.05
+Ks 0.5 0.5 0.5
+Ns 55
+d 1
+
+newmtl hills_snow
+Kd 0.9569 0.9686 0.9843
+Ka 0.05 0.05 0.05
+Ks 0.5 0.5 0.5
+Ns 235
+d 1
+
