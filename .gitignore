@@ -1,4 +1,6 @@
 output/frames/
+output/canvas-frames/
+node_modules/
 output/*.blend
 output/*.blend1
 __pycache__/

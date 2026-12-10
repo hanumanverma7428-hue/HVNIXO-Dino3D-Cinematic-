@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10-Min Cinematic Desert View</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #090604;
+      color: #f6e7d2;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      gap: 12px;
+      padding: 12px;
+    }
+    .stage {
+      position: relative;
+      width: 100%;
+      max-width: 1280px;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+      background: #140b05;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+    }
+    button {
+      background: #d97724;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #b85d14; }
+    button.secondary { background: #2b211a; color: #f6e7d2; }
+    .hud { font-variant-numeric: tabular-nums; font-size: 14px; opacity: 0.9; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <canvas id="desertCanvas" width="1920" height="1080"></canvas>
+  </div>
+
+  <div class="controls">
+    <button id="togglePlay">Pause</button>
+    <button id="recordBtn">Start 10-Min Record</button>
+    <button id="fullscreenBtn" class="secondary">Fullscreen</button>
+    <span class="hud" id="timerText">00:00 / 10:00</span>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("desertCanvas");
+    const ctx = canvas.getContext("2d");
+    const togglePlayBtn = document.getElementById("togglePlay");
+    const recordBtn = document.getElementById("recordBtn");
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
+    const timerText = document.getElementById("timerText");
+
+    const TOTAL_SECONDS = 600; // 10 minutes
+    let elapsed = 0;
+    let lastTime = performance.now();
+    let playing = true;
+
+    // Sand dust particles
+    const particles = Array.from({ length: 140 }, () => ({
+      x: Math.random() * canvas.width,
+      y: canvas.height * 0.45 + Math.random() * canvas.height * 0.55,
+      r: 0.8 + Math.random() * 2.2,
+      speedX: 35 + Math.random() * 75,
+      speedY: -6 + Math.random() * 12,
+      alpha: 0.15 + Math.random() * 0.45
+    }));
+
+    function formatTime(sec) {
+      const s = Math.min(TOTAL_SECONDS, Math.floor(sec));
+      const m = String(Math.floor(s / 60)).padStart(2, "0");
+      const r = String(s % 60).padStart(2, "0");
+      return `${m}:${r} / 10:00`;
+    }
+
+    function drawSky(t) {
+      const sky = ctx.createLinearGradient(0, 0, 0, canvas.height * 0.68);
+      sky.addColorStop(0.0, "#1c1326");
+      sky.addColorStop(0.35, "#7a2e2b");
+      sky.addColorStop(0.7, "#df792d");
+      sky.addColorStop(1.0, "#f7c26b");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Slow sun drift
+      const sunX = canvas.width * 0.65 + Math.sin(t * 0.015) * 90;
+      const sunY = canvas.height * 0.46 + Math.cos(t * 0.01) * 18;
+      const glow = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, 340);
+      glow.addColorStop(0, "rgba(255, 244, 196, 0.95)");
+      glow.addColorStop(0.25, "rgba(255, 184, 82, 0.55)");
+      glow.addColorStop(1, "rgba(255, 140, 40, 0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, 340, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawDuneLayer(baseY, amp, freq, phase, colorTop, colorBottom) {
+      const grad = ctx.createLinearGradient(0, baseY - amp, 0, canvas.height);
+      grad.addColorStop(0, colorTop);
+      grad.addColorStop(1, colorBottom);
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(0, canvas.height);
+
+      for (let x = 0; x <= canvas.width; x += 12) {
+        const y =
+          baseY +
+          Math.sin(x * freq + phase) * amp +
+          Math.cos(x * freq * 0.52 - phase * 0.6) * (amp * 0.42);
+        ctx.lineTo(x, y);
+      }
+
+      ctx.lineTo(canvas.width, canvas.height);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawSandWind(dt) {
+      for (const p of particles) {
+        p.x += p.speedX * dt;
+        p.y += p.speedY * dt;
+        if (p.x > canvas.width + 20) p.x = -20;
+        if (p.y < canvas.height * 0.42) p.y = canvas.height * 0.95;
+        if (p.y > canvas.height) p.y = canvas.height * 0.5;
+
+        ctx.fillStyle = `rgba(255, 224, 170, ${p.alpha})`;
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y, p.r * 2.4, p.r * 0.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawVignette() {
+      const vig = ctx.createRadialGradient(
+        canvas.width * 0.5,
+        canvas.height * 0.5,
+        canvas.width * 0.28,
+        canvas.width * 0.5,
+        canvas.height * 0.5,
+        canvas.width * 0.72
+      );
+      vig.addColorStop(0, "rgba(0,0,0,0)");
+      vig.addColorStop(1, "rgba(0,0,0,0.55)");
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function render(now) {
+      const dt = Math.min(0.1, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (playing && elapsed < TOTAL_SECONDS) {
+        elapsed += dt;
+      }
+
+      drawSky(elapsed);
+      drawDuneLayer(canvas.height * 0.58, 36, 0.0022, elapsed * 0.08, "#b85a28", "#6e2c14");
+      drawDuneLayer(canvas.height * 0.70, 52, 0.0031, elapsed * 0.16, "#d46f2c", "#59200d");
+      drawDuneLayer(canvas.height * 0.84, 68, 0.0042, elapsed * 0.28, "#e68938", "#381207");
+      drawSandWind(dt);
+      drawVignette();
+
+      timerText.textContent = formatTime(elapsed);
+      requestAnimationFrame(render);
+    }
+
+    let mediaRecorder;
+    let chunks = [];
+
+    recordBtn.addEventListener("click", () => {
+      if (!mediaRecorder || mediaRecorder.state === "inactive") {
+        const stream = canvas.captureStream(30);
+        mediaRecorder = new MediaRecorder(stream, { mimeType: "video/webm" });
+        chunks = [];
+        mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(chunks, { type: "video/webm" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "desert_view_10min.webm";
+          a.click();
+        };
+        mediaRecorder.start();
+        recordBtn.textContent = "Stop & Save Video";
+      } else {
+        mediaRecorder.stop();
+        recordBtn.textContent = "Start 10-Min Record";
+      }
+    });
+
+    togglePlayBtn.addEventListener("click", () => {
+      playing = !playing;
+      togglePlayBtn.textContent = playing ? "Pause" : "Play";
+    });
+
+    fullscreenBtn.addEventListener("click", () => {
+      document.querySelector(".stage").requestFullscreen?.();
+    });
+
+    // Headless-capture hook (used by tools/record-canvas.mjs on GitHub Actions).
+    // The original 10-minute page behaviour is unchanged for normal viewers.
+    window.__desertCapture = {
+      pause() { playing = false; togglePlayBtn.textContent = "Play"; },
+      setElapsed(v) { elapsed = v; },
+      totalSeconds: TOTAL_SECONDS
+    };
+
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>

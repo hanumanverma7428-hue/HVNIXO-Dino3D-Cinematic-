@@ -1,0 +1,88 @@
+name: Render HVNIXO Canvas Desert (HTML → 2 min Full HD, SFX)
+
+on:
+  workflow_dispatch:
+    inputs:
+      frames:
+        description: "Real captured frames (240 -> 2 min after interpolation)"
+        required: true
+        default: "240"
+        type: choice
+        options: ["24", "240"]
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/render-canvas-desert.yml"
+      - "html/desert-view.html"
+      - "tools/record-canvas.mjs"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: canvas-desert-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Playwright + Chromium
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+
+      - name: Capture HTML canvas frames headlessly
+        env:
+          FRAMES: ${{ inputs.frames || '240' }}
+        run: |
+          mkdir -p output
+          node tools/record-canvas.mjs --frames "$FRAMES" --span 600 \
+            --out "$PWD/output/canvas-frames"
+          echo "Frames: $(ls output/canvas-frames/frame_*.png | wc -l)"
+          test "$(ls output/canvas-frames/frame_*.png | wc -l)" -gt 0
+
+      - name: Encode 2-minute Full HD MP4
+        run: |
+          ffmpeg -y -framerate 2 -start_number 1 \
+            -i output/canvas-frames/frame_%04d.png \
+            -vf "scale=1920:-2:flags=lanczos,minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir" \
+            -t 120 -c:v libx264 -preset fast -crf 19 -pix_fmt yuv420p \
+            -movflags +faststart output/canvas-video.mp4
+
+      - name: Generate desert SFX (no voice)
+        run: |
+          ffmpeg -y \
+            -f lavfi -i "anoisesrc=color=brown:amplitude=0.35" \
+            -f lavfi -i "anoisesrc=color=white:amplitude=0.12" \
+            -f lavfi -i "sine=frequency=58:sample_rate=48000" \
+            -f lavfi -i "sine=frequency=87:sample_rate=48000" \
+            -f lavfi -i "sine=frequency=660:sample_rate=48000" \
+            -filter_complex "[0:a]lowpass=f=500,volume=0.5[wind];[1:a]bandpass=f=3200,tremolo=f=0.15:d=0.4,volume=0.10[sand];[2:a]volume=0.05[d1];[3:a]volume=0.03[d2];[4:a]volume='if(lt(mod(t\,14),0.8),exp(-7*mod(t\,14)),0)':eval=frame[bell];[wind][sand][d1][d2][bell]amix=inputs=5:duration=longest,afade=t=in:st=0:d=3,afade=t=out:st=117:d=3,atrim=duration=120,volume=1.8[out]" \
+            -map "[out]" -c:a aac -b:a 160k output/sfx-mix.m4a
+
+      - name: Mux and verify
+        run: |
+          ffmpeg -y -i output/canvas-video.mp4 -i output/sfx-mix.m4a \
+            -c:v copy -c:a aac -b:a 160k -shortest -movflags +faststart \
+            output/hvnixo-canvas-desert-2min.mp4
+          ffprobe -v error -select_streams v:0 \
+            -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames \
+            -show_entries format=duration,size -of default=noprint_wrappers=1 \
+            output/hvnixo-canvas-desert-2min.mp4
+          test -s output/hvnixo-canvas-desert-2min.mp4
+
+      - name: Upload canvas desert video
+        uses: actions/upload-artifact@v4
+        with:
+          name: hvnixo-canvas-desert-2min
+          path: output/hvnixo-canvas-desert-2min.mp4
+          if-no-files-found: error
+          retention-days: 30

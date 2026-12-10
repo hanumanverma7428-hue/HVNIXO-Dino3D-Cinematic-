@@ -1,0 +1,13 @@
+{
+  "name": "hvnixo-canvas-desert",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Headless Playwright capture of the 10-minute canvas desert view",
+  "scripts": {
+    "capture": "node tools/record-canvas.mjs --frames 240 --out output/canvas-frames"
+  },
+  "dependencies": {
+    "playwright": "*"
+  }
+}
