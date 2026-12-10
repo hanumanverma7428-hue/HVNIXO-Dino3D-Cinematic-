@@ -44,11 +44,15 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Install Blender and FFmpeg
+      - name: Install Blender, FFmpeg and NumPy
         run: |
           sudo apt-get update
+          # Blender's glTF importer (io_scene_gltf2) imports numpy at runtime.
+          # The GitHub runner has neither numpy nor Blender's EGL libs.
           sudo apt-get install -y --no-install-recommends blender ffmpeg \
-            libegl1 libgl1 libglx0 libgomp1
+            python3-numpy libegl1 libgl1 libglx0 libgomp1
+          echo "PYTHONPATH=/usr/lib/python3/dist-packages" >> "$GITHUB_ENV"
+          blender --background --python-expr "import numpy; print('NUMPY_OK', numpy.__version__)"
 
       - name: Render 3D frames in Blender (Cycles CPU)
         env:
