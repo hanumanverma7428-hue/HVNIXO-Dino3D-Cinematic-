@@ -1,0 +1,63 @@
+{
+  "format": "blender-forge-scatter",
+  "version": 1,
+  "plugin_version": "8.0.0",
+  "name": "hvnixo-desert",
+  "created_at": "2026-12-10 07:59:08",
+  "preset": "desert",
+  "label": "Desert",
+  "seed": 77123,
+  "grid": 49,
+  "size_m": [
+    120,
+    120
+  ],
+  "height_m": 18,
+  "counts": {
+    "trees": 0,
+    "grass": 12,
+    "bushes": 19,
+    "rocks": 66,
+    "hills": 9,
+    "clouds": 4
+  },
+  "placed": {
+    "trees": [],
+    "rocks": 66,
+    "grass": 12,
+    "bushes": 17,
+    "path_points": 0,
+    "fence_posts": 0,
+    "water": null,
+    "islands_removed": 0
+  },
+  "triangles": 19746,
+  "groups": [
+    "rock",
+    "grass",
+    "snow",
+    "sand",
+    "grass_b_grass",
+    "grass_a_grass",
+    "bush_bush",
+    "rock_b",
+    "rock_a",
+    "cloud_cloud",
+    "hills",
+    "hills_snow"
+  ],
+  "season": "summer",
+  "sky": "sunset",
+  "wind_groups": [
+    "grass_b_grass",
+    "grass_a_grass",
+    "bush_bush"
+  ],
+  "water": null,
+  "render": {
+    "width": 1280,
+    "height": 720,
+    "preset": "shonen",
+    "sky": "sunset"
+  }
+}

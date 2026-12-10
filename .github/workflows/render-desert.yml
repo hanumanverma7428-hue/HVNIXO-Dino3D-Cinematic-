@@ -1,0 +1,113 @@
+name: Render HVNIXO Registan 3D (2 min, Full HD, Hindi voice)
+
+on:
+  workflow_dispatch:
+    inputs:
+      resolution:
+        description: "Width (height = 9/16)"
+        required: true
+        default: "1920"
+        type: choice
+        options: ["1280", "1920"]
+      frames:
+        description: "2880 = 2 min at 24 fps; 24 = quick test"
+        required: true
+        default: "2880"
+        type: choice
+        options: ["24", "2880"]
+      engine:
+        description: "Render engine"
+        required: true
+        default: "eevee"
+        type: choice
+        options: ["eevee", "cycles"]
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/render-desert.yml"
+      - "scripts/render_desert.py"
+      - "desert-assets/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: registan-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Blender, FFmpeg, NumPy and Hindi TTS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            blender ffmpeg python3-numpy espeak-ng libegl1 libgl1 libglx0 libgomp1
+          echo "PYTHONPATH=/usr/lib/python3/dist-packages" >> "$GITHUB_ENV"
+
+      - name: Render 3D desert frames in Blender
+        env:
+          WIDTH: ${{ inputs.resolution || '1920' }}
+          FRAMES: ${{ inputs.frames || '2880' }}
+          ENGINE: ${{ inputs.engine || 'eevee' }}
+        run: |
+          mkdir -p output
+          blender --background --threads 4 --python scripts/render_desert.py -- \
+            --output "$PWD/output/hvnixo-registan-3d.mp4" \
+            --assets "$PWD/desert-assets" \
+            --blend "$PWD/output/hvnixo-registan-3d.blend" \
+            --frames "$FRAMES" --fps 24 --resolution "$WIDTH" \
+            --samples 8 --engine "$ENGINE"
+
+      - name: Verify PNG sequence
+        run: |
+          echo "Frames: $(ls output/desert-frames/frame_*.png | wc -l)"
+          test "$(ls output/desert-frames/frame_*.png | wc -l)" -gt 0
+
+      - name: Encode full-HD MP4
+        run: |
+          ffmpeg -y -framerate 24 -start_number 1 \
+            -i output/desert-frames/frame_%04d.png \
+            -c:v libx264 -preset fast -crf 19 -pix_fmt yuv420p \
+            -movflags +faststart output/hvnixo-registan-video.mp4
+
+      - name: Generate Hindi narration and wind bed
+        run: |
+          espeak-ng -v hi -s 118 -p 42 -w output/narration.wav \
+            "यह रेगिस्तान। हवा की हर साँस में कहानियाँ छुपी हैं। सुनहरे टीबों के बीच चलता हुआ यात्री, पुराने मंदिर के खंडहर, और सूरज की आख़िरी किरणें। रेत का समुंदर शांत है, पर उसकी गोद में सदियों के राज दबे हैं। चलो, इस सुनहरे सफ़र पर निकल चलें। यह रेगिस्तान, यह ख़ामोशी, यह इंतज़ार। हवा चलती है, रेत बहती है, और वक़्त चलता रहता है। हर टीबा एक नई कहानी कहता है, हर झंझावत एक नया रंग लाता है। अंत में सब कुछ शांत हो जाता है, और आकाश सितारों से भर जाता है।"
+          ffmpeg -y -f lavfi -i "anoisesrc=color=brown:amplitude=0.13" \
+            -af "lowpass=f=420,volume=0.5" -t 120 output/wind.wav
+          ffmpeg -y -i output/narration.wav -i output/wind.wav \
+            -filter_complex "[0:a]apad=pad_dur=120[a0];[1:a]volume=0.18[a1];[a0][a1]amix=inputs=2:duration=longest,atrim=duration=120,volume=1.6[out]" \
+            -map "[out]" -c:a aac -b:a 160k output/audio-mix.m4a
+
+      - name: Mux video with voice and verify
+        run: |
+          ffmpeg -y -i output/hvnixo-registan-video.mp4 -i output/audio-mix.m4a \
+            -c:v copy -c:a aac -b:a 160k -shortest -movflags +faststart \
+            output/hvnixo-registan-3d.mp4
+          ffprobe -v error -select_streams v:0 \
+            -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames \
+            -show_entries format=duration,size -of default=noprint_wrappers=1 \
+            output/hvnixo-registan-3d.mp4
+          test -s output/hvnixo-registan-3d.mp4
+
+      - name: Upload 2-minute Full HD desert video
+        uses: actions/upload-artifact@v4
+        with:
+          name: hvnixo-registan-3d-fullhd
+          path: output/hvnixo-registan-3d.mp4
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload Blender project
+        uses: actions/upload-artifact@v4
+        with:
+          name: hvnixo-registan-blend
+          path: output/hvnixo-registan-3d.blend
+          if-no-files-found: error
+          retention-days: 30
