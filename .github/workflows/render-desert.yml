@@ -10,11 +10,11 @@ on:
         type: choice
         options: ["1280", "1920"]
       frames:
-        description: "2880 = 2 min at 24 fps; 24 = quick test"
+        description: "Real 3D frames rendered (240 -> 2 min after interpolation); 24 = test"
         required: true
-        default: "2880"
+        default: "240"
         type: choice
-        options: ["24", "2880"]
+        options: ["24", "240"]
       engine:
         description: "Render engine"
         required: true
@@ -52,7 +52,7 @@ jobs:
       - name: Render 3D desert frames in Blender
         env:
           WIDTH: ${{ inputs.resolution || '1920' }}
-          FRAMES: ${{ inputs.frames || '2880' }}
+          FRAMES: ${{ inputs.frames || '240' }}
           ENGINE: ${{ inputs.engine || 'eevee' }}
         run: |
           mkdir -p output
@@ -68,11 +68,16 @@ jobs:
           echo "Frames: $(ls output/desert-frames/frame_*.png | wc -l)"
           test "$(ls output/desert-frames/frame_*.png | wc -l)" -gt 0
 
-      - name: Encode full-HD MP4
+      - name: Encode 2-minute Full HD MP4 (motion-interpolated from real 3D frames)
+        env:
+          WIDTH: ${{ inputs.resolution || '1920' }}
         run: |
-          ffmpeg -y -framerate 24 -start_number 1 \
+          # 240 rendered 3D frames are treated as 2 fps -> 120 s of genuine
+          # camera motion; minterpolate fills the in-between frames at 24 fps.
+          ffmpeg -y -framerate 2 -start_number 1 \
             -i output/desert-frames/frame_%04d.png \
-            -c:v libx264 -preset fast -crf 19 -pix_fmt yuv420p \
+            -vf "scale=${WIDTH}:-2:flags=lanczos,minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1" \
+            -t 120 -c:v libx264 -preset fast -crf 19 -pix_fmt yuv420p \
             -movflags +faststart output/hvnixo-registan-video.mp4
 
       - name: Generate Hindi narration and wind bed
