@@ -54,7 +54,14 @@ def import_glb(path, name, loc=(0, 0, 0), yaw=0.0, scale=1.0):
         print("SKIP missing asset:", path)
         return None
     before = set(bpy.data.objects)
-    bpy.ops.import_scene.gltf(filepath=path)
+    # Blender 5's glTF importer crashes on Forge's BEZIER keyframe
+    # interpolation. We drive root motion ourselves, so skip embedded clips.
+    bpy.ops.import_scene.gltf(
+        filepath=path,
+        import_animations=False,
+        import_cameras=False,
+        import_lights=False,
+    )
     imported = [o for o in bpy.data.objects if o not in before]
     root = empty(name, loc)
     root.rotation_euler.z = yaw
