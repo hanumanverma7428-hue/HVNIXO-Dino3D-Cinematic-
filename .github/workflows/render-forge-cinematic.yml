@@ -54,6 +54,11 @@ jobs:
           echo "PYTHONPATH=/usr/lib/python3/dist-packages" >> "$GITHUB_ENV"
           blender --background --python-expr "import numpy; print('NUMPY_OK', numpy.__version__)"
 
+      - name: Probe glTF importer options
+        run: |
+          blender --background --python-expr \
+            "import bpy; print('GLTF_PROPS', [p.identifier for p in bpy.ops.import_scene.gltf.get_rna_type().properties])"
+
       - name: Render 3D frames in Blender (Cycles CPU)
         env:
           OUTPUT_WIDTH: ${{ inputs.resolution || '1280' }}

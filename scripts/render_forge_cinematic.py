@@ -56,12 +56,24 @@ def import_glb(path, name, loc=(0, 0, 0), yaw=0.0, scale=1.0):
     before = set(bpy.data.objects)
     # Blender 5's glTF importer crashes on Forge's BEZIER keyframe
     # interpolation. We drive root motion ourselves, so skip embedded clips.
-    bpy.ops.import_scene.gltf(
-        filepath=path,
-        import_animations=False,
-        import_cameras=False,
-        import_lights=False,
-    )
+    # Property names differ across Blender versions — introspect and use what
+    # this build actually exposes.
+    props = {p.identifier for p in bpy.ops.import_scene.gltf.get_rna_type().properties}
+    kwargs = {"filepath": path}
+    for candidate in ("import_animations", "animations", "use_animations"):
+        if candidate in props:
+            kwargs[candidate] = False
+            break
+    for candidate in ("import_cameras", "cameras"):
+        if candidate in props:
+            kwargs[candidate] = False
+            break
+    for candidate in ("import_lights", "lights"):
+        if candidate in props:
+            kwargs[candidate] = False
+            break
+    print("GLTF_OPTS", sorted(kwargs))
+    bpy.ops.import_scene.gltf(**kwargs)
     imported = [o for o in bpy.data.objects if o not in before]
     root = empty(name, loc)
     root.rotation_euler.z = yaw
