@@ -1,4 +1,4 @@
-name: Render HVNIXO Registan 3D (2 min, Full HD, Hindi voice)
+name: Render HVNIXO Registan 3D (2 min, Full HD, desert SFX)
 
 on:
   workflow_dispatch:
@@ -80,19 +80,22 @@ jobs:
             -t 120 -c:v libx264 -preset fast -crf 19 -pix_fmt yuv420p \
             -movflags +faststart output/hvnixo-registan-video.mp4
 
-      - name: Generate Hindi narration and wind bed
+      - name: Generate desert SFX bed (no voice)
         run: |
-          espeak-ng -v hi -s 118 -p 42 -w output/narration.wav \
-            "यह रेगिस्तान। हवा की हर साँस में कहानियाँ छुपी हैं। सुनहरे टीबों के बीच चलता हुआ यात्री, पुराने मंदिर के खंडहर, और सूरज की आख़िरी किरणें। रेत का समुंदर शांत है, पर उसकी गोद में सदियों के राज दबे हैं। चलो, इस सुनहरे सफ़र पर निकल चलें। यह रेगिस्तान, यह ख़ामोशी, यह इंतज़ार। हवा चलती है, रेत बहती है, और वक़्त चलता रहता है। हर टीबा एक नई कहानी कहता है, हर झंझावत एक नया रंग लाता है। अंत में सब कुछ शांत हो जाता है, और आकाश सितारों से भर जाता है।"
-          ffmpeg -y -f lavfi -i "anoisesrc=color=brown:amplitude=0.13" \
-            -af "lowpass=f=420,volume=0.5" -t 120 output/wind.wav
-          ffmpeg -y -i output/narration.wav -i output/wind.wav \
-            -filter_complex "[0:a]apad=pad_dur=120[a0];[1:a]volume=0.18[a1];[a0][a1]amix=inputs=2:duration=longest,atrim=duration=120,volume=1.6[out]" \
-            -map "[out]" -c:a aac -b:a 160k output/audio-mix.m4a
+          # Original procedural sound design: low wind, hissing sand, a deep
+          # drone and distant periodic bell chimes. No narration, no music.
+          ffmpeg -y \
+            -f lavfi -i "anoisesrc=color=brown:amplitude=0.35" \
+            -f lavfi -i "anoisesrc=color=white:amplitude=0.12" \
+            -f lavfi -i "sine=frequency=58:sample_rate=48000" \
+            -f lavfi -i "sine=frequency=87:sample_rate=48000" \
+            -f lavfi -i "sine=frequency=660:sample_rate=48000" \
+            -filter_complex "[0:a]lowpass=f=500,volume=0.5[wind];[1:a]bandpass=f=3200,tremolo=f=0.15:d=0.4,volume=0.10[sand];[2:a]volume=0.05[d1];[3:a]volume=0.03[d2];[4:a]volume='if(lt(mod(t\,14),0.8),exp(-7*mod(t\,14)),0)':eval=frame[bell];[wind][sand][d1][d2][bell]amix=inputs=5:duration=longest,afade=t=in:st=0:d=3,afade=t=out:st=117:d=3,atrim=duration=120,volume=1.8[out]" \
+            -map "[out]" -c:a aac -b:a 160k output/sfx-mix.m4a
 
       - name: Mux video with voice and verify
         run: |
-          ffmpeg -y -i output/hvnixo-registan-video.mp4 -i output/audio-mix.m4a \
+          ffmpeg -y -i output/hvnixo-registan-video.mp4 -i output/sfx-mix.m4a \
             -c:v copy -c:a aac -b:a 160k -shortest -movflags +faststart \
             output/hvnixo-registan-3d.mp4
           ffprobe -v error -select_streams v:0 \
