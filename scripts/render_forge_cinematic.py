@@ -66,7 +66,7 @@ def strip_glb_animations(src, dest):
         length, ctype = struct.unpack_from("<I4s", blob, off)
         chunks.append((ctype, bytes(blob[off + 8: off + 8 + length])))
         off += 8 + length
-    out = bytearray()
+    out = bytearray(b"\x00" * 12)  # reserve the GLB header (filled below)
     for ctype, payload in chunks:
         if ctype == b"JSON":
             doc = json.loads(payload)
