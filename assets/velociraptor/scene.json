@@ -83,7 +83,26 @@
     "preview_html": "/data/user/0/ai.antigem/files/home/forge-work/velociraptor-2026-12-10T01-30-11-110Z/preview.html",
     "animation_json": "/data/user/0/ai.antigem/files/home/forge-work/velociraptor-2026-12-10T01-30-11-110Z/animation.json",
     "scene_json": "/data/user/0/ai.antigem/files/home/forge-work/velociraptor-2026-12-10T01-30-11-110Z/scene.json",
-    "readme": "/data/user/0/ai.antigem/files/home/forge-work/velociraptor-2026-12-10T01-30-11-110Z/README.txt"
+    "readme": "/data/user/0/ai.antigem/files/home/forge-work/velociraptor-2026-12-10T01-30-11-110Z/README.txt",
+    "render_png": "/data/user/0/ai.antigem/files/home/projects/hvnixo-forge-cinematic/assets/velociraptor/render.png"
   },
-  "updated_at": "2026-12-10 07:00:11"
+  "updated_at": "2026-12-10 07:27:07",
+  "render": {
+    "view": "hero",
+    "views": [
+      "hero"
+    ],
+    "format": "png",
+    "width": 960,
+    "height": 540,
+    "background": "studio",
+    "shadow": true,
+    "grade": "cinematic",
+    "bloom": true,
+    "dof": false,
+    "fog": 0,
+    "gif": null,
+    "avi": null,
+    "style": "normal"
+  }
 }

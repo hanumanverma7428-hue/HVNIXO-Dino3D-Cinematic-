@@ -28,6 +28,16 @@ include `animation.json` with keyframe clips from Forge's animation lab.
 
 Regenerate with `node tools/forge_generate.js` on the Android device.
 
+> **Honest limitation:** Blender Forge v8 has no `dinosaur` model family. Its
+> `abstract` generator produces the geometric sculptures shown in
+> `output/forge-assets-contact-sheet.png`, not anatomically correct dinosaurs.
+> Forge is genuinely the environment/scene generator here (91,794-triangle
+> PBR jungle with 24 material groups). The hero T-Rex with skull, jaws, teeth,
+> eyes, tail segments, claws and dorsal scutes comes from the repository's
+> existing detailed procedural Blender builder. A future step is to add a real
+> dinosaur family to a local Forge fork; this delivery does not claim the
+> Forge creatures are scan-quality or anatomically accurate.
+
 ## Render pipeline
 
 1. Blender Forge writes real GLB geometry + PBR material groups (no downloads,
