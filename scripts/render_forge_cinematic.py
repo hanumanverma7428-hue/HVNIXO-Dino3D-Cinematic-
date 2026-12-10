@@ -10,9 +10,12 @@ runners), renders a PNG sequence and saves a .blend project. FFmpeg in the
 GitHub Actions workflow muxes the frames into H.264 MP4.
 """
 import argparse
+import json
 import math
 import os
+import struct
 import sys
+import tempfile
 
 import bpy
 from mathutils import Vector
@@ -48,33 +51,54 @@ def empty(name, loc=(0, 0, 0)):
     return o
 
 
+def strip_glb_animations(src, dest):
+    """Remove the glTF `animations` array from a GLB (keeps geometry/materials).
+
+    Blender Forge writes BEZIER keyframe interpolation, which is not valid
+    glTF and makes Blender 5's importer raise KeyError: 'BEZIER'. We animate
+    root empties in Blender instead, so the embedded clips are not needed.
+    """
+    with open(src, "rb") as fh:
+        blob = bytearray(fh.read())
+    magic, version, _ = struct.unpack_from("<4sII", blob, 0)
+    off, chunks = 12, []
+    while off + 8 <= len(blob):
+        length, ctype = struct.unpack_from("<I4s", blob, off)
+        chunks.append((ctype, bytes(blob[off + 8: off + 8 + length])))
+        off += 8 + length
+    out = bytearray()
+    for ctype, payload in chunks:
+        if ctype == b"JSON":
+            doc = json.loads(payload)
+            if doc.get("animations"):
+                doc["animations"] = []
+                payload = json.dumps(doc, separators=(",", ":")).encode("utf-8")
+                payload += b" " * ((4 - len(payload) % 4) % 4)
+        out += struct.pack("<I4s", len(payload), ctype) + payload
+    struct.pack_into("<4sII", out, 0, magic, version, len(out))
+    with open(dest, "wb") as fh:
+        fh.write(out)
+
+
 def import_glb(path, name, loc=(0, 0, 0), yaw=0.0, scale=1.0):
     """Import a Forge GLB and place it under a keyframable root empty."""
     if not os.path.isfile(path):
         print("SKIP missing asset:", path)
         return None
+    # Blender 5 has no import_animations operator flag; sanitise the GLB.
+    fd, clean = tempfile.mkstemp(suffix=".glb")
+    os.close(fd)
+    try:
+        strip_glb_animations(path, clean)
+        import_path = clean
+    except Exception as exc:
+        print("WARN animation strip failed, using original:", exc)
+        import_path = path
     before = set(bpy.data.objects)
-    # Blender 5's glTF importer crashes on Forge's BEZIER keyframe
-    # interpolation. We drive root motion ourselves, so skip embedded clips.
-    # Property names differ across Blender versions — introspect and use what
-    # this build actually exposes.
-    props = {p.identifier for p in bpy.ops.import_scene.gltf.get_rna_type().properties}
-    kwargs = {"filepath": path}
-    for candidate in ("import_animations", "animations", "use_animations"):
-        if candidate in props:
-            kwargs[candidate] = False
-            break
-    for candidate in ("import_cameras", "cameras"):
-        if candidate in props:
-            kwargs[candidate] = False
-            break
-    for candidate in ("import_lights", "lights"):
-        if candidate in props:
-            kwargs[candidate] = False
-            break
-    print("GLTF_OPTS", sorted(kwargs))
-    bpy.ops.import_scene.gltf(**kwargs)
+    bpy.ops.import_scene.gltf(filepath=import_path)
     imported = [o for o in bpy.data.objects if o not in before]
+    if os.path.isfile(clean):
+        os.remove(clean)
     root = empty(name, loc)
     root.rotation_euler.z = yaw
     root.scale = (scale, scale, scale)
