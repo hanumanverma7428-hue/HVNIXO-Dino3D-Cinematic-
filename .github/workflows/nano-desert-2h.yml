@@ -1,0 +1,50 @@
+name: HVNIXO Nano Desert Animated Photo Film (2 hours)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/nano-desert-2h.yml"
+      - "scripts/animate_nano_photos.py"
+      - "ai-desert-photos/nano-*.jpg"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nano-desert-2h
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg and Python imaging
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python3 -c "import numpy, PIL" 2>/dev/null || pip install --quiet numpy pillow
+
+      - name: Animate Nano Banana photos and build 2-hour film
+        run: |
+          python3 scripts/animate_nano_photos.py
+
+      - name: Verify final film
+        run: |
+          test -s output/HVNIXO_NanoDesert_Animated_2h.mp4
+          ffprobe -v error -select_streams v:0 \
+            -show_entries stream=codec_name,width,height \
+            -show_entries format=duration,size -of default=noprint_wrappers=1 \
+            output/HVNIXO_NanoDesert_Animated_2h.mp4
+
+      - name: Upload 2-hour animated desert film
+        uses: actions/upload-artifact@v4
+        with:
+          name: HVNIXO-NanoDesert-Animated-2h
+          path: output/HVNIXO_NanoDesert_Animated_2h.mp4
+          if-no-files-found: error
+          retention-days: 30

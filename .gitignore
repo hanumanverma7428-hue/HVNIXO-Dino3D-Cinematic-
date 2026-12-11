@@ -6,3 +6,7 @@ output/*.blend1
 __pycache__/
 *.pyc
 forge-work/
+
+ai-desert-photos/received-*.png
+work-anim/
+output/*.mp4
